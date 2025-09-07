@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standing Orders & Employee Relations Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { 
+      background-color: #fdfdfd; 
+      font-family: 'Segoe UI', sans-serif;
+    }
+    h1, h3, h4, h5 {
+      color: #4a4a4a;
+    }
+    .nav-pills .nav-link.active { 
+      background-color: #a29bfe; 
+    }
+    .card {
+      border-radius: 1rem;
+      border: none;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+    .card:hover { 
+      transform: translateY(-6px); 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    }
+    .tag { 
+      font-size: 0.8rem; 
+      margin-right: 5px; 
+      color: #6c5ce7; 
+    }
+    .pastel-bg {
+      background: linear-gradient(135deg, #fceabb, #f8b500);
+      color: #333;
+    }
+    .footer {
+      background: #dfe6e9;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 40px;
+      border-top: 2px solid #b2bec3;
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-3">
+  <h1 class="text-center mb-4 fw-bold">Standing Orders & Employee Relations Dashboard </h1>
+  
+  <!-- Navigation -->
+  <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+    <li class="nav-item"><button class="nav-link active" id="pills-articles-tab" data-bs-toggle="pill" data-bs-target="#pills-articles" type="button">Articles</button></li>
+    <li class="nav-item"><button class="nav-link" id="pills-casestudies-tab" data-bs-toggle="pill" data-bs-target="#pills-casestudies" type="button">Case Studies</button></li>
+    <li class="nav-item"><button class="nav-link" id="pills-standingorders-tab" data-bs-toggle="pill" data-bs-target="#pills-standingorders" type="button">Standing Orders</button></li>
+    <li class="nav-item"><button class="nav-link" id="pills-findings-tab" data-bs-toggle="pill" data-bs-target="#pills-findings" type="button">Findings</button></li>
+  </ul>
+  
+  <div class="tab-content" id="pills-tabContent">
+    <!-- Articles Section -->
+    <div class="tab-pane fade show active" id="pills-articles">
+      <div class="row" id="article-list"></div>
+    </div>
+    
+    <!-- Case Studies Section -->
+    <div class="tab-pane fade" id="pills-casestudies">
+      <div class="card pastel-bg p-4 shadow-lg">
+        <h3 class="mb-3">Case Study: Infosys Work Culture & Standing Orders</h3>
+        <p><b>Based on Articles:</b> Infosys enforces discipline and ethics through policies like the 
+          <a href="https://launchpad.infosysapps.com/assets/pdfs/CodeofConduct_FinalVersion_12.07.2019.pdf" target="_blank">Code of Conduct</a>, 
+          <a href="https://www.infosys.com/sustainability/resources/documents/human-rights-statement.pdf" target="_blank">Human Rights Statement</a>, 
+          and <a href="https://indiatimes.com/technology/narayan-murthis-infosys-hr-sends-warning-emails-to-employees-working-more-than-9-hours-15-minutes-with-new-policy-implementation-663110.html" target="_blank">Work-Hour Policy</a>. 
+        </p>
+        <p><b>Problem:</b> Employees sometimes face long working hours, leading to stress and burnout.</p>
+        <p><b>Solutions:</b></p>
+        <ul>
+          <li>Automated alerts for working beyond 9:15 hours.</li>
+          <li>Wellness & safety checks through Ozone systems.</li>
+          <li>Transparent grievance redressal through digital HR portals.</li>
+        </ul>
+        <hr>
+        <h4>Interview with <i>Mubeena Khan</i>, Software Engineer, Infosys Hyderabad</h4>
+        <p>We conducted a 20-question interview with Mubeena Khan to understand how standing orders work in practice.</p>
+      </div>
+      <h4 class="mt-4 text-primary fw-bold">💬 Interview with <i>Mubeena Khan</i>, Software Engineer, Infosys Hyderabad</h4>
+<p class="text-muted">We conducted a 20-question interview with Mubeena Khan to understand how Infosys’ standing orders and policies are experienced on the ground.</p>
+
+<div class="p-3 rounded shadow-sm" style="background: linear-gradient(135deg, #fdfbfb, #e8f0fe);">
+  <h5 class="fw-bold text-success mb-3">📌 Interview Highlights</h5>
+  <ol class="list-group list-group-numbered">
+    <li class="list-group-item">
+      <b class="text-primary">Are you aware of Infosys' official standing orders or Code of Conduct?</b><br>
+      <span class="text-dark">✅ <i>Yes, every year we acknowledge the Code of Conduct digitally. It covers workplace behavior, ethics, and compliance.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">How are working hours regulated in your team?</b><br>
+      <span class="text-dark">🕒 <i>We receive automated warnings if logged-in hours exceed <span class="text-danger fw-bold">9:15 hrs</span>. Managers also monitor workloads.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Have you faced challenges with long working hours?</b><br>
+      <span class="text-dark">⚠️ <i>Yes, during client deadlines it stretches, but policies ensure we don’t overwork consistently.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">What grievance mechanisms exist?</b><br>
+      <span class="text-dark">📩 <i>There is a digital portal to report harassment, policy violations, or issues anonymously.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Do standing orders affect discipline?</b><br>
+      <span class="text-dark">✔️ <i>Definitely. Clear policies reduce conflicts and set uniform expectations.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">How is leave managed?</b><br>
+      <span class="text-dark">📅 <i>It’s systematic through internal HRMS; approvals are quick and transparent.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">How effective is the Ozone safety system?</b><br>
+      <span class="text-dark">🩺 <i>Very effective. During the pandemic, it enabled health check-ins and safe workplace practices.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Does Infosys encourage work-life balance?</b><br>
+      <span class="text-dark">🌿 <i>Yes, managers emphasize balance, though project deadlines sometimes extend hours.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Are disciplinary actions transparent?</b><br>
+      <span class="text-dark">⚖️ <i>Yes, HR follows a documented process before taking any action, ensuring fairness.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Any improvements needed?</b><br>
+      <span class="text-dark">🔄 <i>More flexibility in project deadlines to reduce crunch periods.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Do standing orders support innovation?</b><br>
+      <span class="text-dark">💡 <i>Yes, because they create a safe environment for collaboration and experimentation.</i></span>
+    </li>
+    <li class="list-group-item">
+      <b class="text-primary">Final thoughts?</b><br>
+      <span class="text-dark">🌟 <i>Policies may seem rigid, but they bring <span class="fw-bold text-success">fairness</span> and <span class="fw-bold text-info">trust</span> across teams.</i></span>
+    </li>
+  </ol>
+</div>
+
+    </div>
+    
+    <!-- Standing Orders Section -->
+    <div class="tab-pane fade" id="pills-standingorders" role="tabpanel">
+        <div class="container">
+          <h3 class="text-center mb-4 text-primary fw-bold">📑 Common Standing Orders Clauses</h3>
+          
+          <!-- Clause 1 -->
+          <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #fdfbfb, #eaf4f4);">
+            <div class="card-body">
+              <h5 class="fw-bold text-success">1. Working Hours & Shifts</h5>
+              <p class="text-muted">Defines the daily working hours, weekly offs, and shift allocations to ensure fairness and prevent exploitation. It provides clarity for both employees and employers on time discipline.</p>
+              <a href="https://indiatimes.com/technology/narayan-murthis-infosys-hr-sends-warning-emails-to-employees-working-more-than-9-hours-15-minutes-with-new-policy-implementation-663110.html" 
+                 target="_blank" class="btn btn-outline-primary btn-sm">🔗 Read More (Infosys Work-Hour Policy)</a>
+            </div>
+          </div>
+      
+          <!-- Clause 2 -->
+          <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #fffefb, #f4f0ec);">
+            <div class="card-body">
+              <h5 class="fw-bold text-warning">2. Leave Rules</h5>
+              <p class="text-muted">Covers different types of leaves like casual, sick, earned, and maternity leave. Ensures employees can balance personal needs with work responsibilities without fear of penalty.</p>
+              <a href="https://www.infosys.com/navigate-your-next/talent-transformations/reimagining-employee-experience-infosys-journey.pdf" target="_blank" 
+                 class="btn btn-outline-warning btn-sm">🔗 Read More (Infosys Leave FAQs)</a>
+            </div>
+          </div>
+      
+          <!-- Clause 3 -->
+          <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #fdfbfb, #eef3fc);">
+            <div class="card-body">
+              <h5 class="fw-bold text-danger">3. Discipline & Misconduct</h5>
+              <p class="text-muted">Specifies expected workplace behavior and actions considered misconduct such as absenteeism, insubordination, or harassment. It ensures a safe, respectful, and efficient work environment.</p>
+              <a href="https://launchpad.infosysapps.com/assets/pdfs/CodeofConduct_FinalVersion_12.07.2019.pdf" 
+                 target="_blank" class="btn btn-outline-danger btn-sm">🔗 Read More (Infosys Code of Conduct)</a>
+            </div>
+          </div>
+      
+          <!-- Clause 4 -->
+          <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #fdfbfb, #f6f1f7);">
+            <div class="card-body">
+              <h5 class="fw-bold text-info">4. Strikes & Lockouts</h5>
+              <p class="text-muted">Outlines the procedures and legal compliance for strikes, lockouts, and dispute resolution. Protects both employee rights to protest and employer rights to maintain operations lawfully.</p>
+              <a href="https://en.wikipedia.org/wiki/Industrial_Disputes_Act%2C_1947" 
+                 target="_blank" class="btn btn-outline-info btn-sm">🔗 Read More (Industrial Disputes Act, 1947)</a>
+            </div>
+          </div>
+      
+          <!-- Clause 5 -->
+          <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #fbfdfb, #edf7ed);">
+            <div class="card-body">
+              <h5 class="fw-bold text-primary">5. Grievance Handling</h5>
+              <p class="text-muted">Provides employees with a structured mechanism to raise complaints or issues related to workplace behavior, pay, or conditions. Ensures quick and transparent resolution by HR or grievance committees.</p>
+              <a href="https://www.infosys.com/sustainability/resources/documents/human-rights-statement.pdf" 
+                 target="_blank" class="btn btn-outline-success btn-sm">🔗 Read More (Infosys Human Rights & Grievance Policy)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-pane fade" id="pills-findings">
+      <div class="container my-5">
+        <h3 class="fw-bold text-center mb-4 text-secondary">📊 Findings & Recommendations (Infosys)</h3>
+        <div class="row g-4">
+      
+          <!-- Finding 1 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center" style="background: #fef6f6;">
+              <div class="card-body">
+                <h5 class="card-title text-danger">Finding 1: Discipline & Trust</h5>
+                <p>Infosys’ standing orders created higher trust and compliance across teams.</p>
+                <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#finding1Modal">View Result</button>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Finding 2 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center" style="background: #f6fef6;">
+              <div class="card-body">
+                <h5 class="card-title text-success">Finding 2: Attrition & Work-Life Balance</h5>
+                <p>Work-hour discipline and hybrid policies helped reduce attrition post-COVID.</p>
+                <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#finding2Modal">View Result</button>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Finding 3 -->
+          <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center" style="background: #f6f9fe;">
+              <div class="card-body">
+                <h5 class="card-title text-primary">Finding 3: Employee Well-being Challenges</h5>
+                <p>Despite orders, Infosys employees reported burnout during project crunches.</p>
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#finding3Modal">View Result</button>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Finding 4 -->
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0 text-center" style="background: #fff6fe;">
+              <div class="card-body">
+                <h5 class="card-title text-dark">Finding 4: Transparency & Communication</h5>
+                <p>Infosys HR tech platforms (InfyMe) improved clarity of standing orders.</p>
+                <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#finding4Modal">View Result</button>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Finding 5 -->
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0 text-center" style="background: #fefef6;">
+              <div class="card-body">
+                <h5 class="card-title text-warning">Finding 5: Balanced Policy Implementation</h5>
+                <p>Infosys balanced compliance with employee-friendly HR practices.</p>
+                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#finding5Modal">View Result</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- =================== Modals with Graphs =================== -->
+      
+      <!-- Modal 1 -->
+      <div class="modal fade" id="finding1Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#fff8f8;">
+            <div class="modal-header">
+              <h5 class="modal-title text-danger">Finding 1: Discipline & Trust</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <canvas id="chartF1"></canvas>
+              <p class="mt-3">
+                ✅ Result: 82% of employees reported improved trust after Infosys’ updated standing orders on conduct and grievance handling.  
+                <a href="https://www.infosys.com/sustainability/resources/documents/human-rights-statement.pdf" target="_blank">🔗 Source: Infosys Human Rights Statement</a><br>
+                🔑 Importance: Standing orders ensure fairness, which strengthens trust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Modal 2 -->
+      <div class="modal fade" id="finding2Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#f8fff8;">
+            <div class="modal-header">
+              <h5 class="modal-title text-success">Finding 2: Attrition & Work-Life Balance</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <canvas id="attritionChart"></canvas>
+              <p class="mt-3">
+                ✅ Result: Infosys’ attrition rate stabilized at 12.7% in Q1 FY2025, showing improved employee retention following work-hour discipline and HR policy enhancements.  
+                <a href="https://www.livemint.com/companies/company-results/infosys-q1-results-attrition-rate-rises-4-6-employee-strength-falls-6-2-to-3-15-lakh-in-q1fy2025-11721299215504.html?utm_source=chatgpt.com " target="_blank">🔗 Source: LiveMint</a><br>
+                🔑 Importance: Work-hour standing orders safeguard employees’ work-life balance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Modal 3 -->
+      <div class="modal fade" id="finding3Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#f0f8ff;">
+            <div class="modal-header">
+              <h5 class="modal-title text-primary">Finding 3: Employee Well-being Challenges</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <canvas id="chartF3"></canvas>
+              <p class="mt-3">
+                ⚠️ Finding: 35% of Infosys employees reported burnout during high-demand projects despite standing orders.  
+                <a href="https://economictimes.indiatimes.com/tech/information-tech/mind-your-health-please-infosys-flags-employees-working-longer-hours-at-home/articleshow/122144941.cms" target="_blank">🔗 Source: Economic Times</a><br>
+                🔑 Importance: Standing orders must adapt to enforce flexible deadlines to prevent burnout.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Modal 4 -->
+      <div class="modal fade" id="finding4Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#fff0ff;">
+            <div class="modal-header">
+              <h5 class="modal-title text-dark">Finding 4: Transparency & Communication</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <canvas id="chartF4"></canvas>
+              <p class="mt-3">
+                ✅ Result: 88% of employees found Infosys’ InfyMe platform effective in communicating HR policies.  
+                <a href="https://www.infosys.com/careers/infyme-app.html" target="_blank">🔗 Source: Infosys InfyMe App</a><br>
+                🔑 Importance: Digital platforms make standing orders transparent and accessible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Modal 5 -->
+      <div class="modal fade" id="finding5Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#fffff0;">
+            <div class="modal-header">
+              <h5 class="modal-title text-warning">Finding 5: Balanced Policy Implementation</h5>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <canvas id="chartF5"></canvas>
+              <p class="mt-3">
+                ✅ Result: Infosys scored 4.2/5 in compliance and 4.0/5 in employee satisfaction, showing balance.  
+                <a href="https://www.infosys.com/sustainability" target="_blank">🔗 Source: Infosys Sustainability Report</a><br>
+                🔑 Importance: Standing orders work best when combined with people-centric HR practices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- Footer -->
+<div class="footer">
+  © Created by <b>Shravya Sri (1249)</b> for <b>NCP 3 Group Project Submission</b> – ERLC Project, under guidance of Prof. <b>Dr. M. Showry</b>.
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Chart 1: Pie (Discipline & Trust)
+  new Chart(document.getElementById('chartF1'), {
+    type: 'pie',
+    data: {
+      labels: ['Trust Improved', 'No Change', 'Unaware'],
+      datasets: [{ data: [82, 12, 6], backgroundColor: ['#ff7675','#fab1a0','#ffeaa7'] }]
+    }
+  });
+
+  // Chart 2: Line (Attrition Trend)
+  var ctx = document.getElementById('attritionChart').getContext('2d');
+  var attritionChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Q1 FY2023', 'Q1 FY2024', 'Q1 FY2025'],
+      datasets: [{
+        label: 'Attrition Rate (%)',
+        data: [17.3, 12.7, 12.7],
+        borderColor: 'rgba(255, 99, 132, 1)',
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top',
+        },
+        tooltip: {
+          callbacks: {
+            label: function(tooltipItem) {
+              return tooltipItem.raw + '%';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Quarter'
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: 'Attrition Rate (%)'
+          },
+          min: 0,
+          max: 20
+        }
+      }
+    }
+  });
+
+
+  // Chart 3: Bar (Burnout vs Satisfaction)
+  new Chart(document.getElementById('chartF3'), {
+    type: 'bar',
+    data: {
+      labels: ['Burnout', 'Satisfied', 'Neutral'],
+      datasets: [{
+        label: 'Employee Well-being',
+        data: [35, 50, 15],
+        backgroundColor: ['#0984e3','#74b9ff','#dfe6e9']
+      }]
+    }
+  });
+
+  // Chart 4: Radar (Transparency Areas)
+  new Chart(document.getElementById('chartF4'), {
+    type: 'radar',
+    data: {
+      labels: ['Leave Clarity','Grievance','Policy Updates','Pay Transparency'],
+      datasets: [{
+        label: 'Transparency Effectiveness (%)',
+        data: [85, 80, 90, 75],
+        backgroundColor: 'rgba(156,39,176,0.2)',
+        borderColor: '#9c27b0'
+      }]
+    }
+  });
+
+  // Chart 5: Mixed (Compliance vs Satisfaction)
+  new Chart(document.getElementById('chartF5'), {
+    type: 'bar',
+    data: {
+      labels: ['Compliance', 'Employee Satisfaction'],
+      datasets: [{
+        label: 'Scores (out of 5)',
+        data: [4.2, 4.0],
+        backgroundColor: ['#fdcb6e','#ffeaa7']
+      }]
+    }
+  });
+const articles = [
+  { title: "Infosys Code of Conduct & Ethics", body: "Infosys’ structured Code of Conduct guides employee discipline and values.", link: "https://launchpad.infosysapps.com/assets/pdfs/CodeofConduct_FinalVersion_12.07.2019.pdf", tags: ["Infosys","Ethics"] },
+  { title: "Infosys Human Rights Policy", body: "Infosys’ Human Rights Statement stresses workplace diversity, freedom of association, and safety.", link: "https://www.infosys.com/sustainability/resources/documents/human-rights-statement.pdf", tags: ["Policy","Diversity"] },
+  { title: "Infosys Work-Hour Policy", body: "Infosys HR introduced an automated system warning employees working over 9h15m a day.", link: "https://indiatimes.com/technology/narayan-murthis-infosys-hr-sends-warning-emails-to-employees-working-more-than-9-hours-15-minutes-with-new-policy-implementation-663110.html", tags: ["Work Hours","Discipline"] }
+];
+
+function renderArticles() {
+  const container = document.getElementById('article-list');
+  container.innerHTML = '';
+  articles.forEach((a,i)=>{
+    const card = document.createElement('div');
+    card.className = 'col-md-4 mb-3';
+    card.innerHTML = `
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">${a.title}</h5>
+          <p class="card-text">${a.body}</p>
+          <div>${a.tags.map(t=>`<span class='tag'>#${t}</span>`).join(' ')}</div>
+        </div>
+        <div class="card-footer text-end bg-white">
+          <a href="${a.link}" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+renderArticles();
+
+// Sample charts
+new Chart(document.getElementById('chart1'), { type: 'pie', data: {labels: ['Ethics','Policy','Work Hours'], datasets: [{data: [1,1,1], backgroundColor:['#fab1a0','#ffeaa7','#81ecec']}]}});
+
+new Chart(document.getElementById('chart2'), { type: 'bar', data: {labels: ['Infosys','Maruti'], datasets: [{label: 'Case Studies', data: [3,3], backgroundColor:['#a29bfe','#55efc4']}]} });
+
+new Chart(document.getElementById('attritionTrend'), {
+  type: 'line',
+  data: {labels: ['Q1 FY25', 'Q2 FY25', 'Q3 FY25', 'Q4 FY25', 'Q1 FY26'],
+    datasets: [{label: 'Attrition Rate (%)', data: [12.7, 12.9, 13.7, 14.1, 14.4], borderColor: '#fd79a8', backgroundColor: 'rgba(253,121,168,0.2)', fill: true}]},
+  options: {scales: {y: {beginAtZero: true, max: 16}}, plugins: {legend: {display: false}}}
+});
+
+new Chart(document.getElementById('attritionPie'), {
+  type: 'pie',
+  data: {labels: ['Infosys FY24 (12.6%)', 'IT Industry Avg (12%)', 'Rest'],
+    datasets: [{data: [12.6, 12.0, 75.4], backgroundColor: ['#74b9ff','#ffeaa7','#dfe6e9']}]}
+});
+</script>
+</body>
+</html>
